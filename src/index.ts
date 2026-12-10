@@ -15,7 +15,7 @@ export type {
   DocReadInput,
   DocReadResult,
 } from "./guard.js";
-export { createPaidFetch, postJson, readPrivateKey } from "./client.js";
+export { createPaidFetch, postJson, readPrivateKey, readWardPass, wardPassFetch, WARD_PASS_PAY_URL } from "./client.js";
 export type { ClientOptions, PaidFetch } from "./client.js";
 export { normalizeDecision, enforce, enforceError } from "./decisions.js";
 export type { Verdict, ReviewMode, ErrorMode, NormalizedDecision, EnforceOptions } from "./decisions.js";

@@ -1,6 +1,6 @@
 {
   "name": "@grindfree/guard",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Drop-in x402 guards that screen PromptShield, CrawlSafe, ToolGuard, CommandGuard, MemoryGuard, WireShield, DocShield and SafeRead before an agent acts, convert documents to clean Markdown with DocRead, gate exfiltration with TrifectaGate, and ask a human via AskHuman. Caller wallet only; never embeds keys.",
   "type": "module",
   "main": "./dist/index.js",
@@ -43,7 +43,10 @@
     "lethal-trifecta",
     "exfiltration",
     "docread",
-    "pdf-to-markdown"
+    "pdf-to-markdown",
+    "ward-pass",
+    "prepaid",
+    "no-private-key"
   ],
   "license": "MIT",
   "author": "GrindFree",

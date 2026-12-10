@@ -35,12 +35,24 @@ pip install 'grindfree-guard[x402]'
 # until PyPI is published: pip install -e 'python/[x402]'
 ```
 
-Set the **caller’s** funded Base USDC key (never commit it):
+Pick **one** way to pay (never commit either):
+
+**Option A: Ward Pass, no private key in your app.** Buy a prepaid pass ($1 to $100, USDC on Base) from any wallet (Coinbase, Exodus, MetaMask, any wallet app) at **https://wardpass.grindfree.net/pay**. Your `wp_` token appears once the payment confirms. Credit = the full amount paid (zero markup), debited at list price only on HTTP 200 and refunded on any error.
+
+```bash
+export WARD_PASS=wp_YOUR_TOKEN        # GRINDFREE_WARD_PASS also works
+# check balance and receipts (free):
+curl -s -H "X-Ward-Pass: $WARD_PASS" https://wardpass.grindfree.net/v1/pass/balance
+```
+
+**Option B: x402 from your own Base USDC wallet**, signed per call:
 
 ```bash
 export X402_PRIVATE_KEY=0xYOUR_BASE_USDC_PRIVATE_KEY
 # PRIVATE_KEY and EVM_PRIVATE_KEY are also accepted
 ```
+
+Set both and the guard uses the pass first and falls back to an x402 payment from your wallet if the pass is empty or invalid. You can also pass them in code: `createGuard({ wardPass: "wp_..." })`. The framework adapters (`@grindfree/ai-sdk-guard`, `@grindfree/langchain-guard`, `@grindfree/openai-agents-guard`) inherit this, so `WARD_PASS` works there too.
 
 ## Quickstart (TypeScript)
 
@@ -108,7 +120,7 @@ Python: `text, decision = guard.safe_read("https://example.com/blog/post")` (or 
 
 ## Framework examples
 
-Copy-paste starters (wallet still comes from `X402_PRIVATE_KEY`):
+Copy-paste starters (payment comes from `WARD_PASS` or `X402_PRIVATE_KEY`):
 
 - [`examples/basic.ts`](examples/basic.ts) — `guardToolCall` + `guardCommand`
 - [`examples/langchain-js/guard-tools.ts`](examples/langchain-js/guard-tools.ts) — wrap LangChain JS tools
